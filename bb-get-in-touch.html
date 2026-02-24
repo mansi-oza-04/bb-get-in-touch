@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BB.bio – Get in Touch</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#fff;color:#1a1a1a;height:100vh;overflow:hidden;display:flex;flex-direction:column;font-size:14px;}
+
+/* ── TOP NAV ── */
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px;border-bottom:1px solid #e5e5e5;flex-shrink:0;z-index:10;background:#fff;}
+.topnav-logo{font-size:17px;font-weight:800;letter-spacing:-0.4px;}
+.topnav-profile-btn{display:flex;align-items:center;gap:8px;border:1.5px solid #d4a800;border-radius:10px;padding:5px 12px 5px 6px;font-size:13px;font-weight:600;cursor:pointer;background:#fff;}
+.topnav-avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#6B48FF,#C939A2);flex-shrink:0;}
+
+/* ── LAYOUT ── */
+.body-wrap{display:flex;flex:1;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:240px;flex-shrink:0;background:#fff;border-right:1px solid #e5e5e5;padding:20px 14px;overflow-y:auto;}
+.sidebar-heading{font-size:13px;font-weight:700;padding:2px 10px 14px;letter-spacing:-0.1px;}
+.nav-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;transition:background 150ms;margin-bottom:3px;}
+.nav-row.active{background:#F5C842;}
+.nav-row:not(.active):hover{background:#f5f5f5;}
+.nav-icon{width:32px;height:32px;border-radius:50%;background:#e8e8e8;display:grid;place-items:center;font-size:14px;flex-shrink:0;color:#666;}
+.nav-icon.dark{background:#1a1a1a;color:#fff;}
+.nav-label{font-size:13px;font-weight:600;}
+.nav-sub{font-size:11px;color:#888;margin-top:1px;}
+.sidebar-divider{border:none;border-top:1px solid #e5e5e5;margin:14px 0;}
+
+/* ── MAIN AREA ── */
+.main-area{flex:1;display:flex;overflow:hidden;}
+
+/* ── PROFILE VIEW ── */
+.profile-view{flex:1;background:#FAF8F2;overflow-y:auto;padding:32px 36px;position:relative;min-width:0;}
+.edit-btn{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:6px;background:#F97316;color:#fff;border:none;border-radius:10px;padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;}
+.profile-grid{display:grid;grid-template-columns:260px 1fr;gap:32px;max-width:960px;}
+.profile-img-wrap{width:230px;height:275px;border-radius:16px;overflow:hidden;margin-bottom:18px;background:linear-gradient(160deg,#1a0533,#4a1068,#8B2FC9,#2d0d4e);position:relative;}
+.moon{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e1,#ffd54f);box-shadow:0 0 26px 10px rgba(255,210,30,0.35);}
+.silhouette{position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(to top,rgba(10,0,20,0.95),transparent);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;gap:5px;}
+.fig{background:rgba(8,0,15,0.95);border-radius:3px 3px 0 0;}
+.profile-name{font-size:26px;font-weight:900;letter-spacing:-0.5px;margin-bottom:4px;}
+.profile-tag{font-size:13px;color:#555;margin-bottom:6px;}
+.profile-loc{display:flex;align-items:center;gap:5px;font-size:12px;color:#999;margin-bottom:14px;}
+.socials{display:flex;gap:8px;margin-bottom:18px;}
+.soc{width:36px;height:36px;border-radius:50%;border:1.5px solid #1a1a1a;background:#fff;display:grid;place-items:center;cursor:pointer;}
+.soc svg{width:14px;height:14px;}
+.action-btns{display:flex;gap:8px;}
+.prof-btn{padding:10px 20px;border-radius:999px;border:none;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;background:#1a1a1a;color:#fff;transition:all 150ms;}
+.prof-btn:hover{opacity:0.85;transform:translateY(-1px);}
+.prof-btn.outline{background:transparent;border:1.5px solid #1a1a1a;color:#1a1a1a;}
+.quote-card{background:#EFC94C;border-radius:14px;padding:20px 22px;margin-bottom:20px;max-width:480px;}
+.quote-text{font-size:13px;line-height:1.7;}
+.quote-expand{display:block;margin-top:8px;font-size:13px;font-weight:700;cursor:pointer;}
+.glance-pill{display:inline-flex;background:#F9A8B5;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:500;border:1.5px solid #F472B6;margin-bottom:12px;}
+.media-row{display:flex;gap:9px;align-items:flex-start;}
+.vid{border-radius:11px;background:#111;cursor:pointer;position:relative;display:grid;place-items:center;}
+.play-ic{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.85);display:grid;place-items:center;font-size:10px;position:absolute;}
+.vid-lbl{position:absolute;bottom:5px;left:5px;right:5px;background:rgba(0,0,0,0.65);color:#fff;font-size:9px;font-weight:600;border-radius:4px;padding:3px 5px;}
+
+/* ── EDITOR PANEL ── */
+.editor-panel{width:400px;flex-shrink:0;background:#fff;border-left:1px solid #e5e5e5;display:flex;flex-direction:column;overflow:hidden;transition:width 280ms cubic-bezier(0.4,0,0.2,1);}
+.editor-panel.closed{width:0;}
+.ed-head{padding:14px 16px 12px;border-bottom:1px solid #e5e5e5;flex-shrink:0;}
+.ed-head-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;}
+.ed-head-title{font-size:14px;font-weight:700;}
+.ed-head-sub{font-size:11px;color:#999;transition:color 150ms;}
+.ed-head-sub.warn{color:#d64545;font-weight:600;}
+.ed-close{background:#f0f0f0;border:none;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;}
+.ed-close:hover{background:#e5e5e5;}
+
+/* preview toggle */
+.preview-toggle{display:flex;background:#f0f0f0;border-radius:9px;padding:3px;gap:2px;margin:10px 16px 0;}
+.ptab{flex:1;padding:5px;border-radius:7px;border:none;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;cursor:pointer;background:transparent;color:#999;transition:all 150ms;}
+.ptab.on{background:#fff;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,0.1);}
+
+.ed-body{flex:1;overflow-y:auto;padding:14px 16px;}
+.ed-foot{padding:12px 16px;border-top:1px solid #e5e5e5;flex-shrink:0;display:flex;flex-direction:column;gap:8px;}
+
+/* error summary */
+.err-summary{background:#fff5f5;border:1.5px solid #fecaca;border-radius:10px;padding:10px 12px;font-size:11px;color:#991b1b;line-height:1.7;display:none;}
+.err-summary.show{display:block;}
+
+/* save btn */
+.save-btn{width:100%;padding:11px;background:#1a1a1a;color:#fff;border:none;border-radius:11px;font-family:'Inter',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all 150ms;display:flex;align-items:center;justify-content:center;gap:6px;}
+.save-btn:hover{opacity:0.88;}
+.save-btn.ok{background:#166534;}
+.save-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none !important;}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:24px 16px 8px;}
+.empty-icon{font-size:36px;margin-bottom:10px;}
+.empty-title{font-size:15px;font-weight:700;margin-bottom:6px;}
+.empty-desc{font-size:12px;color:#888;line-height:1.6;margin-bottom:18px;}
+.templates{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;text-align:left;}
+.template-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid #e5e5e5;border-radius:11px;background:#fafafa;cursor:pointer;transition:all 150ms;font-family:'Inter',sans-serif;text-align:left;}
+.template-btn:hover{border-color:#1a1a1a;background:#f5f5f5;}
+.template-emoji{font-size:18px;flex-shrink:0;}
+.template-info{flex:1;}
+.template-name{font-size:12px;font-weight:700;margin-bottom:2px;}
+.template-desc{font-size:11px;color:#888;}
+.template-arrow{font-size:12px;color:#ccc;}
+.start-blank{width:100%;padding:9px;border:1.5px dashed #ddd;border-radius:10px;background:transparent;font-size:12px;color:#aaa;cursor:pointer;font-family:'Inter',sans-serif;transition:all 150ms;}
+.start-blank:hover{border-color:#1a1a1a;color:#1a1a1a;}
+
+/* ── SECTION CARDS ── */
+.sec-card{border:1.5px solid #e5e5e5;border-radius:13px;margin-bottom:10px;overflow:hidden;transition:border-color 200ms;}
+.sec-card:focus-within{border-color:rgba(28,28,28,0.3);}
+.sec-card-head{display:flex;align-items:center;gap:6px;padding:9px 11px;background:#fafafa;border-bottom:1px solid #e5e5e5;}
+.sec-card.collapsed .sec-card-head{border-bottom:none;}
+.sec-chev{font-size:14px;color:#aaa;flex-shrink:0;margin-left:2px;line-height:1;}
+.sec-emoji-btn{width:28px;height:28px;border-radius:7px;border:1px solid #e5e5e5;background:#fff;cursor:pointer;font-size:15px;display:grid;place-items:center;flex-shrink:0;transition:background 150ms;position:relative;}
+.sec-emoji-btn:hover{background:#f0f0f0;}
+.sec-title-inp{flex:1;border:none;background:transparent;font-family:'Inter',sans-serif;font-weight:700;font-size:13px;color:#1a1a1a;outline:none;min-width:0;}
+.sec-title-inp::placeholder{color:#ccc;}
+.sec-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:#f0f0f0;color:#888;white-space:nowrap;flex-shrink:0;transition:all 150ms;}
+.sec-badge.warn{background:#fff0f0;color:#d64545;}
+.sec-badge.auto-open{background:#dcfce7;color:#166534;}
+
+.ic-btn{width:24px;height:24px;border-radius:6px;border:1px solid #e5e5e5;background:#fff;cursor:pointer;display:grid;place-items:center;font-size:10px;flex-shrink:0;color:#1a1a1a;transition:background 150ms;}
+.ic-btn:hover{background:#f0f0f0;}
+.ic-btn.red:hover{background:#ffe5e5;border-color:#ffd5d5;color:#c00;}
+.ic-btn:disabled{opacity:0.3;cursor:not-allowed;}
+
+.sec-card-body{padding:10px 11px;}
+
+/* auto-open row */
+.auto-open-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:7px 10px;background:#f9fafb;border-radius:8px;border:1px solid #e5e5e5;}
+.auto-open-label{font-size:11px;font-weight:600;color:#555;display:flex;align-items:center;gap:5px;}
+.toggle-switch{position:relative;width:34px;height:18px;cursor:pointer;}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-track{position:absolute;inset:0;background:#e5e5e5;border-radius:99px;transition:background 200ms;}
+.toggle-switch input:checked+.toggle-track{background:#1a1a1a;}
+.toggle-thumb{position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform 200ms;box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.toggle-switch input:checked~.toggle-thumb{transform:translateX(16px);}
+
+/* CTA rows */
+.cta-row{background:#f7f7f7;border:1px solid #e5e5e5;border-radius:10px;padding:9px;margin-bottom:7px;transition:box-shadow 150ms;}
+.cta-row:focus-within{box-shadow:0 0 0 2px rgba(28,28,28,0.08);}
+.cta-row-top{display:flex;gap:6px;align-items:center;margin-bottom:6px;}
+.type-sel{padding:5px 18px 5px 7px;border:1px solid #e0e0e0;border-radius:7px;font-size:11px;font-family:'Inter',sans-serif;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M1 1l3 3 3-3' stroke='%23666' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat right 5px center;appearance:none;-webkit-appearance:none;outline:none;cursor:pointer;flex-shrink:0;}
+.val-inp{flex:1;padding:5px 8px;border:1px solid #e0e0e0;border-radius:7px;font-size:12px;font-family:'Inter',sans-serif;outline:none;min-width:0;transition:border-color 150ms;}
+.val-inp:focus{border-color:#1a1a1a;}
+.val-inp.err-inp{border-color:#f87171;}
+.label-wrap{position:relative;}
+.lbl-inp{width:100%;padding:5px 36px 5px 8px;border:1px solid #e0e0e0;border-radius:7px;font-size:12px;font-family:'Inter',sans-serif;outline:none;transition:border-color 150ms;}
+.lbl-inp:focus{border-color:#1a1a1a;}
+.lbl-count{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:600;color:#bbb;pointer-events:none;}
+.lbl-count.warn{color:#f87171;}
+.cta-err{font-size:10px;color:#d64545;margin-bottom:4px;display:flex;align-items:center;gap:4px;}
+.ph-hint{font-size:10px;color:#aaa;margin-bottom:4px;display:flex;align-items:center;gap:4px;padding-left:1px;}
+.cta-move-row{display:flex;gap:4px;margin-top:5px;justify-content:flex-end;}
+
+.add-cta-btn{width:100%;padding:7px;border:1.5px dashed #e0e0e0;border-radius:9px;background:transparent;font-size:12px;color:#aaa;cursor:pointer;font-family:'Inter',sans-serif;transition:all 150ms;}
+.add-cta-btn:hover{border-color:#1a1a1a;color:#1a1a1a;}
+
+/* section controls row */
+.sec-controls{display:flex;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid #f0f0f0;}
+.sec-ctrl-btn{flex:1;padding:6px;border:1px solid #e5e5e5;border-radius:8px;background:#fff;cursor:pointer;font-size:11px;font-weight:600;font-family:'Inter',sans-serif;color:#555;transition:all 150ms;display:flex;align-items:center;justify-content:center;gap:4px;}
+.sec-ctrl-btn:hover{background:#f5f5f5;border-color:#ccc;}
+.sec-ctrl-btn.danger:hover{background:#fff5f5;border-color:#fecaca;color:#c00;}
+.sec-ctrl-btn.save{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
+.sec-ctrl-btn.save:hover{background:#333;border-color:#333;}
+.sec-ctrl-btn.save.ok{background:#166534;border-color:#166534;color:#fff;}
+
+.add-sec-wrap{margin-top:4px;}
+.add-sec-btn{width:100%;padding:10px;border:1.5px dashed #ccc;border-radius:12px;background:transparent;font-family:'Inter',sans-serif;font-weight:600;font-size:12px;color:#bbb;cursor:pointer;transition:all 150ms;display:flex;align-items:center;justify-content:center;gap:6px;}
+.add-sec-btn:hover{border-color:#1a1a1a;color:#1a1a1a;background:#fafafa;}
+.add-sec-btn:disabled{opacity:0.35;cursor:not-allowed;pointer-events:none;}
+.limit-note{text-align:center;font-size:11px;color:#aaa;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:4px;cursor:default;}
+.limit-tooltip{position:relative;display:inline-flex;}
+.limit-tooltip .tip-text{display:none;position:absolute;bottom:120%;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:10px;padding:6px 9px;border-radius:8px;white-space:nowrap;line-height:1.5;z-index:20;text-align:center;width:200px;white-space:normal;}
+.limit-tooltip:hover .tip-text{display:block;}
+
+/* emoji picker */
+.emoji-picker{position:absolute;top:32px;left:0;background:#fff;border:1.5px solid #e5e5e5;border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,0.1);width:160px;}
+.ep-opt{width:26px;height:26px;border:none;background:transparent;cursor:pointer;border-radius:6px;font-size:15px;display:grid;place-items:center;transition:background 150ms;}
+.ep-opt:hover{background:#f0f0f0;}
+
+/* ── MODAL PREVIEW PANE (inside editor) ── */
+.modal-preview-pane{padding:0;display:flex;flex-direction:column;gap:0;}
+.mpane-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#bbb;margin-bottom:10px;}
+
+/* device frame */
+.device-frame{border-radius:16px;border:2px solid #e5e5e5;overflow:hidden;background:#FAF8F2;}
+.device-frame.mobile{max-width:280px;margin:0 auto;}
+.device-frame-top{background:#fff;padding:12px 14px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;}
+.device-frame-top span{font-size:11px;font-weight:600;color:#888;}
+.device-body{padding:14px;}
+
+/* inline modal preview */
+.inline-modal{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,0.08);}
+.im-drag{width:30px;height:3px;background:#e5e5e5;border-radius:99px;margin:0 auto 14px;}
+.im-title{font-size:15px;font-weight:800;margin-bottom:2px;}
+.im-sub{font-size:11px;color:#888;margin-bottom:14px;}
+.im-item{border:1.5px solid #e5e5e5;border-radius:11px;margin-bottom:7px;overflow:hidden;transition:border-color 200ms;}
+.im-item.open{border-color:#1a1a1a;}
+.im-head{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;cursor:pointer;}
+.im-name{font-size:12px;font-weight:700;}
+.im-chev{width:22px;height:22px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;font-size:13px;transition:background 200ms,transform 200ms;flex-shrink:0;}
+.im-item.open .im-chev{background:#1a1a1a;color:#fff;transform:rotate(45deg);}
+.im-body{padding:0 13px 13px;display:flex;flex-direction:column;gap:6px;}
+.im-cta{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#1a1a1a;color:#fff;font-size:11px;font-weight:500;}
+.im-cta-icon{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.im-empty{font-size:11px;color:#ccc;text-align:center;padding:10px;}
+
+/* ── MAIN MODAL (visitor facing) ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:200;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity 220ms;backdrop-filter:blur(3px);}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal-box{background:#fff;width:100%;max-width:500px;border-radius:22px;overflow:hidden;transform:scale(0.93) translateY(20px);transition:transform 300ms cubic-bezier(0.34,1.3,0.64,1),opacity 280ms;opacity:0;margin:16px;max-height:88vh;display:flex;flex-direction:column;}
+.modal-overlay.show .modal-box{transform:scale(1) translateY(0);opacity:1;}
+.modal-top{padding:22px 22px 0;flex-shrink:0;}
+.modal-drag{width:34px;height:3px;border-radius:99px;background:#e5e5e5;margin:0 auto 18px;}
+.modal-hrow{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px;}
+.modal-title{font-size:19px;font-weight:800;letter-spacing:-0.3px;}
+.modal-close{width:28px;height:28px;border-radius:50%;border:none;background:#f0f0f0;cursor:pointer;display:grid;place-items:center;font-size:12px;flex-shrink:0;transition:background 150ms;}
+.modal-close:hover{background:#e5e5e5;}
+.modal-sub{font-size:12px;color:#888;margin-bottom:18px;}
+.modal-scroll{overflow-y:auto;padding:0 22px 26px;}
+.m-item{border:1.5px solid #e5e5e5;border-radius:13px;margin-bottom:8px;overflow:hidden;transition:border-color 220ms,box-shadow 220ms;}
+.m-item.open{border-color:#1a1a1a;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+.m-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;cursor:pointer;user-select:none;}
+.m-head-left{display:flex;align-items:center;gap:8px;}
+.m-emoji{font-size:16px;}
+.m-name{font-size:14px;font-weight:700;}
+.m-toggle{width:26px;height:26px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;font-size:14px;transition:background 220ms,transform 220ms;border:none;cursor:pointer;color:#1a1a1a;flex-shrink:0;}
+.m-item.open .m-toggle{background:#1a1a1a;color:#fff;transform:rotate(45deg);}
+.m-body{padding:0 15px 15px;display:flex;flex-direction:column;gap:7px;}
+
+/* smooth accordion */
+.m-body-wrap{overflow:hidden;max-height:0;transition:max-height 300ms cubic-bezier(0.4,0,0.2,1);}
+.m-item.open .m-body-wrap{max-height:400px;}
+
+.m-cta{display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:999px;background:#1a1a1a;color:#fff;font-size:13px;font-weight:500;text-decoration:none;transition:opacity 150ms,transform 150ms;width:100%;}
+.m-cta:hover{opacity:0.85;transform:translateY(-1px);}
+.m-cta-icon{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* ── TOAST / UNDO ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1a1a;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:12px;z-index:300;transition:transform 300ms cubic-bezier(0.34,1.3,0.64,1);box-shadow:0 8px 24px rgba(0,0,0,0.2);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast-undo{background:rgba(255,255,255,0.15);border:none;color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;padding:4px 10px;border-radius:7px;cursor:pointer;transition:background 150ms;}
+.toast-undo:hover{background:rgba(255,255,255,0.25);}
+.toast-close{background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-size:14px;padding:0 2px;}
+
+/* ── CONFIRM DIALOG ── */
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:400;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity 200ms;}
+.confirm-overlay.show{opacity:1;pointer-events:all;}
+.confirm-box{background:#fff;border-radius:18px;padding:24px;max-width:340px;width:90%;transform:scale(0.9);transition:transform 250ms cubic-bezier(0.34,1.3,0.64,1);text-align:center;}
+.confirm-overlay.show .confirm-box{transform:scale(1);}
+.confirm-emoji{font-size:32px;margin-bottom:12px;}
+.confirm-title{font-size:16px;font-weight:700;margin-bottom:6px;}
+.confirm-desc{font-size:13px;color:#666;margin-bottom:20px;line-height:1.5;}
+.confirm-btns{display:flex;gap:8px;}
+.confirm-btn{flex:1;padding:10px;border-radius:10px;border:none;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 150ms;}
+.confirm-btn.cancel{background:#f0f0f0;color:#1a1a1a;}
+.confirm-btn.cancel:hover{background:#e5e5e5;}
+.confirm-btn.danger{background:#dc2626;color:#fff;}
+.confirm-btn.danger:hover{background:#b91c1c;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#e0e0e0;border-radius:99px;}
+
+/* ── COUNTRY PICKER ── */
+.country-row{display:flex;align-items:center;gap:6px;margin-top:6px;}
+.country-drop{position:relative;flex-shrink:0;}
+.country-btn{display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #e0e0e0;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;white-space:nowrap;transition:border-color 150ms;}
+.country-btn:hover{border-color:#bbb;}
+.country-menu{position:absolute;top:calc(100% + 4px);left:0;background:#fff;border:1.5px solid #e5e5e5;border-radius:11px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:101;width:200px;padding:4px;display:none;max-height:200px;overflow-y:auto;}
+.country-menu.open{display:block;}
+.country-opt{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:7px;cursor:pointer;font-size:12px;transition:background 120ms;}
+.country-opt:hover{background:#f5f5f5;}
+.country-opt.selected{background:#f0f0f0;font-weight:700;}
+.country-search{width:100%;padding:5px 8px;border:1px solid #e5e5e5;border-radius:7px;font-size:12px;font-family:'Inter',sans-serif;outline:none;}
+.country-search:focus{border-color:#1a1a1a;}
+
+/* ── CUSTOM TYPE DROPDOWN ── */
+.type-drop{position:relative;flex-shrink:0;}
+.type-drop-btn{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #e0e0e0;border-radius:7px;background:#fff;cursor:pointer;font-size:12px;font-family:'Inter',sans-serif;font-weight:500;color:#1a1a1a;white-space:nowrap;min-width:128px;transition:border-color 150ms;border:none;outline:none;}
+.type-drop-btn:hover{border:1px solid #bbb;}
+.type-drop-btn .drop-arrow{margin-left:auto;font-size:9px;color:#aaa;padding-left:4px;}
+.type-drop-menu{position:absolute;top:calc(100% + 4px);left:0;background:#fff;border:1.5px solid #e5e5e5;border-radius:11px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:100;min-width:160px;padding:4px;display:none;max-height:240px;overflow-y:auto;}
+.type-drop-menu.open{display:block;}
+.type-drop-opt{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;color:#1a1a1a;transition:background 120ms;}
+.type-drop-opt:hover{background:#f5f5f5;}
+.type-drop-opt.selected{background:#f0f0f0;font-weight:700;}
+.type-drop-icon{width:20px;height:20px;border-radius:5px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.type-drop-btn-inner{display:flex;align-items:center;gap:6px;border:1px solid #e0e0e0;border-radius:7px;padding:5px 8px;background:#fff;cursor:pointer;min-width:128px;}
+.type-drop-btn-inner:hover{border-color:#bbb;}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="topnav">
+  <div class="topnav-logo">BB.bio</div>
+  <div class="topnav-profile-btn">
+    <div class="topnav-avatar"></div>
+    Profile <span style="font-size:10px;color:#888;margin-left:2px;">▾</span>
+  </div>
+</div>
+
+<div class="body-wrap">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-heading">Dashboard</div>
+    <div class="nav-row active">
+      <div class="nav-icon dark">👤</div>
+      <div><div class="nav-label">Public Portfolio</div><div class="nav-sub">View your profile</div></div>
+    </div>
+    <div class="nav-row">
+      <div class="nav-icon">👤</div>
+      <div><div class="nav-label">My Profile</div><div class="nav-sub">Edit profile</div></div>
+    </div>
+    <hr class="sidebar-divider"/>
+    <div style="font-size:10px;font-weight:700;color:#aaa;letter-spacing:0.8px;padding:0 10px 8px;text-transform:uppercase;">Sections</div>
+    <div class="nav-row" id="git-nav" onclick="toggleEditor()">
+      <div class="nav-icon" style="background:#1a1a1a;color:#fff;font-size:12px;">✉</div>
+      <div><div class="nav-label">Get in Touch</div><div class="nav-sub">Edit sections</div></div>
+    </div>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+
+    <!-- PROFILE VIEW -->
+    <div class="profile-view">
+      <button class="edit-btn">✏️ Edit Portfolio</button>
+      <div class="profile-grid">
+        <div>
+          <div class="profile-img-wrap">
+            <div class="moon"></div>
+            <div class="silhouette">
+              <div class="fig" style="width:13px;height:50px;"></div>
+              <div class="fig" style="width:11px;height:42px;margin-top:8px;"></div>
+            </div>
+          </div>
+          <div class="profile-name">MANSI OZA</div>
+          <div class="profile-tag">Entrepreneur, artist, Digital Creator</div>
+          <div class="profile-loc">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none"/></svg>
+            Mumbai, London, Kolar
+          </div>
+          <div class="socials">
+            <div class="soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+            <div class="soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
+            <div class="soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
+          </div>
+          <div class="action-btns">
+            <button class="prof-btn outline">View Offerings</button>
+            <button class="prof-btn" onclick="openModal()">Get in touch</button>
+          </div>
+        </div>
+        <div>
+          <div class="quote-card">
+            <div class="quote-text">Growth often arrives quietly, disguised as routine days and small decisions that don't feel important in the moment. Over time, these choices begin to shape who we are, teaching us patience, resilience, and self-awareness. There are phases when uncertainty feels …</div>
+            <span class="quote-expand">Expand</span>
+          </div>
+          <div class="glance-pill">At a glance</div>
+          <div class="media-row">
+            <div class="vid" style="width:96px;height:114px;background:linear-gradient(160deg,#0f2027,#203a43);">
+              <div class="play-ic">▶</div><div class="vid-lbl">College was hard</div>
+            </div>
+            <div class="vid" style="width:154px;height:200px;background:linear-gradient(160deg,#000,#1a1a2e);font-size:48px;">🎵<div class="play-ic">▶</div></div>
+            <div class="vid" style="width:116px;height:136px;background:linear-gradient(160deg,#2d2d2d,#555);">
+              <div class="play-ic">▶</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDITOR PANEL -->
+    <div class="editor-panel closed" id="editor-panel">
+      <div class="ed-head">
+        <div class="ed-head-top">
+          <div>
+            <div class="ed-head-title">✉ Get in Touch</div>
+            <div class="ed-head-sub" id="sec-count-label">0 of 5 sections</div>
+          </div>
+          <button class="ed-close" onclick="toggleEditor()">✕ Close</button>
+        </div>
+        <div class="preview-toggle">
+          <button class="ptab on" id="ptab-edit" onclick="switchTab('edit')">✏️ Edit</button>
+          <button class="ptab" id="ptab-preview" onclick="switchTab('preview')">👁 Preview</button>
+        </div>
+      </div>
+
+      <!-- EDIT TAB -->
+      <div class="ed-body" id="tab-edit">
+        <div id="ed-content"></div>
+        <div class="add-sec-wrap">
+          <button class="add-sec-btn" id="add-sec-btn" onclick="addSection()">＋ Add Section</button>
+          <div class="limit-note">
+            <span>Max 5 sections · 3 CTAs each</span>
+            <span class="limit-tooltip">
+              ⓘ
+              <span class="tip-text">Research shows 3–5 options prevent decision paralysis. Fewer choices = more contacts for you.</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREVIEW TAB (desktop) -->
+      <div class="ed-body" id="tab-preview" style="display:none;">
+        <div class="mpane-label">Desktop Preview</div>
+        <div class="device-frame">
+          <div class="device-frame-top">
+            <span>BB.bio · Mansi Oza</span>
+            <span style="color:#aaa;">●●●</span>
+          </div>
+          <div class="device-body">
+            <div id="preview-inline"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ed-foot">
+        <div class="err-summary" id="err-summary"></div>
+        <button class="save-btn" id="save-btn" onclick="handleSave()">Save Changes</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VISITOR MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-top">
+      <div class="modal-drag"></div>
+      <div class="modal-hrow">
+        <div class="modal-title">Get in Touch</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-sub">Choose how you'd like to connect with Mansi</div>
+    </div>
+    <div class="modal-scroll" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-emoji">🗑️</div>
+    <div class="confirm-title" id="confirm-title">Delete this section?</div>
+    <div class="confirm-desc" id="confirm-desc">This will remove the section and all its contact methods. You can undo right after.</div>
+    <div class="confirm-btns">
+      <button class="confirm-btn cancel" onclick="closeConfirm()">Cancel</button>
+      <button class="confirm-btn danger" id="confirm-ok-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toast-msg"></span>
+  <button class="toast-undo" id="toast-undo-btn" onclick="doUndo()">Undo</button>
+  <button class="toast-close" onclick="hideToast()">✕</button>
+</div>
+
+<!-- EMOJI PICKER TEMPLATE (cloned per section) -->
+<div id="emoji-picker-tpl" style="display:none;">
+  <div class="emoji-picker" id="emoji-picker">
+    <button class="ep-opt" onclick="pickEmoji('👋')">👋</button>
+    <button class="ep-opt" onclick="pickEmoji('✉')">✉</button>
+    <button class="ep-opt" onclick="pickEmoji('📞')">📞</button>
+    <button class="ep-opt" onclick="pickEmoji('💼')">💼</button>
+    <button class="ep-opt" onclick="pickEmoji('🤝')">🤝</button>
+    <button class="ep-opt" onclick="pickEmoji('🎯')">🎯</button>
+    <button class="ep-opt" onclick="pickEmoji('🎨')">🎨</button>
+    <button class="ep-opt" onclick="pickEmoji('🎵')">🎵</button>
+    <button class="ep-opt" onclick="pickEmoji('📅')">📅</button>
+    <button class="ep-opt" onclick="pickEmoji('💬')">💬</button>
+    <button class="ep-opt" onclick="pickEmoji('🌐')">🌐</button>
+    <button class="ep-opt" onclick="pickEmoji('📋')">📋</button>
+    <button class="ep-opt" onclick="pickEmoji('💡')">💡</button>
+    <button class="ep-opt" onclick="pickEmoji('🚀')">🚀</button>
+    <button class="ep-opt" onclick="pickEmoji('⭐')">⭐</button>
+  </div>
+</div>
+
+<script>
+// country codes for phone/whatsapp picker - comprehensive world list
+const COUNTRIES = [
+  {code:"IN",dial:"+91",flag:"🇮🇳",name:"India"},
+  {code:"US",dial:"+1",flag:"🇺🇸",name:"United States"},
+  {code:"GB",dial:"+44",flag:"🇬🇧",name:"United Kingdom"},
+  {code:"AE",dial:"+971",flag:"🇦🇪",name:"UAE"},
+  {code:"AU",dial:"+61",flag:"🇦🇺",name:"Australia"},
+  {code:"CA",dial:"+1",flag:"🇨🇦",name:"Canada"},
+  {code:"SG",dial:"+65",flag:"🇸🇬",name:"Singapore"},
+  {code:"DE",dial:"+49",flag:"🇩🇪",name:"Germany"},
+  {code:"FR",dial:"+33",flag:"🇫🇷",name:"France"},
+  {code:"JP",dial:"+81",flag:"🇯🇵",name:"Japan"},
+  {code:"BR",dial:"+55",flag:"🇧🇷",name:"Brazil"},
+  {code:"ZA",dial:"+27",flag:"🇿🇦",name:"South Africa"},
+  {code:"NG",dial:"+234",flag:"🇳🇬",name:"Nigeria"},
+  {code:"PK",dial:"+92",flag:"🇵🇰",name:"Pakistan"},
+  {code:"ID",dial:"+62",flag:"🇮🇩",name:"Indonesia"},
+  {code:"AF",dial:"+93",flag:"🇦🇫",name:"Afghanistan"},
+  {code:"AL",dial:"+355",flag:"🇦🇱",name:"Albania"},
+  {code:"DZ",dial:"+213",flag:"🇩🇿",name:"Algeria"},
+  {code:"AD",dial:"+376",flag:"🇦🇩",name:"Andorra"},
+  {code:"AO",dial:"+244",flag:"🇦🇴",name:"Angola"},
+  {code:"AR",dial:"+54",flag:"🇦🇷",name:"Argentina"},
+  {code:"AM",dial:"+374",flag:"🇦🇲",name:"Armenia"},
+  {code:"AT",dial:"+43",flag:"🇦🇹",name:"Austria"},
+  {code:"AZ",dial:"+994",flag:"🇦🇿",name:"Azerbaijan"},
+  {code:"BH",dial:"+973",flag:"🇧🇭",name:"Bahrain"},
+  {code:"BD",dial:"+880",flag:"🇧🇩",name:"Bangladesh"},
+  {code:"BY",dial:"+375",flag:"🇧🇾",name:"Belarus"},
+  {code:"BE",dial:"+32",flag:"🇧🇪",name:"Belgium"},
+  {code:"BZ",dial:"+501",flag:"🇧🇿",name:"Belize"},
+  {code:"BJ",dial:"+229",flag:"🇧🇯",name:"Benin"},
+  {code:"BT",dial:"+975",flag:"🇧🇹",name:"Bhutan"},
+  {code:"BO",dial:"+591",flag:"🇧🇴",name:"Bolivia"},
+  {code:"BA",dial:"+387",flag:"🇧🇦",name:"Bosnia"},
+  {code:"BW",dial:"+267",flag:"🇧🇼",name:"Botswana"},
+  {code:"BN",dial:"+673",flag:"🇧🇳",name:"Brunei"},
+  {code:"BG",dial:"+359",flag:"🇧🇬",name:"Bulgaria"},
+  {code:"BF",dial:"+226",flag:"🇧🇫",name:"Burkina Faso"},
+  {code:"BI",dial:"+257",flag:"🇧🇮",name:"Burundi"},
+  {code:"KH",dial:"+855",flag:"🇰🇭",name:"Cambodia"},
+  {code:"CM",dial:"+237",flag:"🇨🇲",name:"Cameroon"},
+  {code:"CV",dial:"+238",flag:"🇨🇻",name:"Cape Verde"},
+  {code:"CF",dial:"+236",flag:"🇨🇫",name:"Central African Republic"},
+  {code:"TD",dial:"+235",flag:"🇹🇩",name:"Chad"},
+  {code:"CL",dial:"+56",flag:"🇨🇱",name:"Chile"},
+  {code:"CN",dial:"+86",flag:"🇨🇳",name:"China"},
+  {code:"CO",dial:"+57",flag:"🇨🇴",name:"Colombia"},
+  {code:"KM",dial:"+269",flag:"🇰🇲",name:"Comoros"},
+  {code:"CD",dial:"+243",flag:"🇨🇩",name:"Congo (DRC)"},
+  {code:"CG",dial:"+242",flag:"🇨🇬",name:"Congo (Republic)"},
+  {code:"CR",dial:"+506",flag:"🇨🇷",name:"Costa Rica"},
+  {code:"HR",dial:"+385",flag:"🇭🇷",name:"Croatia"},
+  {code:"CU",dial:"+53",flag:"🇨🇺",name:"Cuba"},
+  {code:"CY",dial:"+357",flag:"🇨🇾",name:"Cyprus"},
+  {code:"CZ",dial:"+420",flag:"🇨🇿",name:"Czech Republic"},
+  {code:"DK",dial:"+45",flag:"🇩🇰",name:"Denmark"},
+  {code:"DJ",dial:"+253",flag:"🇩🇯",name:"Djibouti"},
+  {code:"DO",dial:"+1",flag:"🇩🇴",name:"Dominican Republic"},
+  {code:"EC",dial:"+593",flag:"🇪🇨",name:"Ecuador"},
+  {code:"EG",dial:"+20",flag:"🇪🇬",name:"Egypt"},
+  {code:"SV",dial:"+503",flag:"🇸🇻",name:"El Salvador"},
+  {code:"GQ",dial:"+240",flag:"🇬🇶",name:"Equatorial Guinea"},
+  {code:"ER",dial:"+291",flag:"🇪🇷",name:"Eritrea"},
+  {code:"EE",dial:"+372",flag:"🇪🇪",name:"Estonia"},
+  {code:"ET",dial:"+251",flag:"🇪🇹",name:"Ethiopia"},
+  {code:"FJ",dial:"+679",flag:"🇫🇯",name:"Fiji"},
+  {code:"FI",dial:"+358",flag:"🇫🇮",name:"Finland"},
+  {code:"GA",dial:"+241",flag:"🇬🇦",name:"Gabon"},
+  {code:"GM",dial:"+220",flag:"🇬🇲",name:"Gambia"},
+  {code:"GE",dial:"+995",flag:"🇬🇪",name:"Georgia"},
+  {code:"GH",dial:"+233",flag:"🇬🇭",name:"Ghana"},
+  {code:"GR",dial:"+30",flag:"🇬🇷",name:"Greece"},
+  {code:"GT",dial:"+502",flag:"🇬🇹",name:"Guatemala"},
+  {code:"GN",dial:"+224",flag:"🇬🇳",name:"Guinea"},
+  {code:"GW",dial:"+245",flag:"🇬🇼",name:"Guinea-Bissau"},
+  {code:"GY",dial:"+592",flag:"🇬🇾",name:"Guyana"},
+  {code:"HT",dial:"+509",flag:"🇭🇹",name:"Haiti"},
+  {code:"HN",dial:"+504",flag:"🇭🇳",name:"Honduras"},
+  {code:"HK",dial:"+852",flag:"🇭🇰",name:"Hong Kong"},
+  {code:"HU",dial:"+36",flag:"🇭🇺",name:"Hungary"},
+  {code:"IS",dial:"+354",flag:"🇮🇸",name:"Iceland"},
+  {code:"IR",dial:"+98",flag:"🇮🇷",name:"Iran"},
+  {code:"IQ",dial:"+964",flag:"🇮🇶",name:"Iraq"},
+  {code:"IE",dial:"+353",flag:"🇮🇪",name:"Ireland"},
+  {code:"IL",dial:"+972",flag:"🇮🇱",name:"Israel"},
+  {code:"IT",dial:"+39",flag:"🇮🇹",name:"Italy"},
+  {code:"CI",dial:"+225",flag:"🇨🇮",name:"Ivory Coast"},
+  {code:"JM",dial:"+1",flag:"🇯🇲",name:"Jamaica"},
+  {code:"JO",dial:"+962",flag:"🇯🇴",name:"Jordan"},
+  {code:"KZ",dial:"+7",flag:"🇰🇿",name:"Kazakhstan"},
+  {code:"KE",dial:"+254",flag:"🇰🇪",name:"Kenya"},
+  {code:"KW",dial:"+965",flag:"🇰🇼",name:"Kuwait"},
+  {code:"KG",dial:"+996",flag:"🇰🇬",name:"Kyrgyzstan"},
+  {code:"LA",dial:"+856",flag:"🇱🇦",name:"Laos"},
+  {code:"LV",dial:"+371",flag:"🇱🇻",name:"Latvia"},
+  {code:"LB",dial:"+961",flag:"🇱🇧",name:"Lebanon"},
+  {code:"LS",dial:"+266",flag:"🇱🇸",name:"Lesotho"},
+  {code:"LR",dial:"+231",flag:"🇱🇷",name:"Liberia"},
+  {code:"LY",dial:"+218",flag:"🇱🇾",name:"Libya"},
+  {code:"LI",dial:"+423",flag:"🇱🇮",name:"Liechtenstein"},
+  {code:"LT",dial:"+370",flag:"🇱🇹",name:"Lithuania"},
+  {code:"LU",dial:"+352",flag:"🇱🇺",name:"Luxembourg"},
+  {code:"MO",dial:"+853",flag:"🇲🇴",name:"Macao"},
+  {code:"MK",dial:"+389",flag:"🇲🇰",name:"North Macedonia"},
+  {code:"MG",dial:"+261",flag:"🇲🇬",name:"Madagascar"},
+  {code:"MW",dial:"+265",flag:"🇲🇼",name:"Malawi"},
+  {code:"MY",dial:"+60",flag:"🇲🇾",name:"Malaysia"},
+  {code:"MV",dial:"+960",flag:"🇲🇻",name:"Maldives"},
+  {code:"ML",dial:"+223",flag:"🇲🇱",name:"Mali"},
+  {code:"MT",dial:"+356",flag:"🇲🇹",name:"Malta"},
+  {code:"MR",dial:"+222",flag:"🇲🇷",name:"Mauritania"},
+  {code:"MU",dial:"+230",flag:"🇲🇺",name:"Mauritius"},
+  {code:"MX",dial:"+52",flag:"🇲🇽",name:"Mexico"},
+  {code:"MD",dial:"+373",flag:"🇲🇩",name:"Moldova"},
+  {code:"MC",dial:"+377",flag:"🇲🇨",name:"Monaco"},
+  {code:"MN",dial:"+976",flag:"🇲🇳",name:"Mongolia"},
+  {code:"ME",dial:"+382",flag:"🇲🇪",name:"Montenegro"},
+  {code:"MA",dial:"+212",flag:"🇲🇦",name:"Morocco"},
+  {code:"MZ",dial:"+258",flag:"🇲🇿",name:"Mozambique"},
+  {code:"MM",dial:"+95",flag:"🇲🇲",name:"Myanmar"},
+  {code:"NA",dial:"+264",flag:"🇳🇦",name:"Namibia"},
+  {code:"NP",dial:"+977",flag:"🇳🇵",name:"Nepal"},
+  {code:"NL",dial:"+31",flag:"🇳🇱",name:"Netherlands"},
+  {code:"NZ",dial:"+64",flag:"🇳🇿",name:"New Zealand"},
+  {code:"NI",dial:"+505",flag:"🇳🇮",name:"Nicaragua"},
+  {code:"NE",dial:"+227",flag:"🇳🇪",name:"Niger"},
+  {code:"NO",dial:"+47",flag:"🇳🇴",name:"Norway"},
+  {code:"OM",dial:"+968",flag:"🇴🇲",name:"Oman"},
+  {code:"PW",dial:"+680",flag:"🇵🇼",name:"Palau"},
+  {code:"PA",dial:"+507",flag:"🇵🇦",name:"Panama"},
+  {code:"PG",dial:"+675",flag:"🇵🇬",name:"Papua New Guinea"},
+  {code:"PY",dial:"+595",flag:"🇵🇾",name:"Paraguay"},
+  {code:"PE",dial:"+51",flag:"🇵🇪",name:"Peru"},
+  {code:"PH",dial:"+63",flag:"🇵🇭",name:"Philippines"},
+  {code:"PL",dial:"+48",flag:"🇵🇱",name:"Poland"},
+  {code:"PT",dial:"+351",flag:"🇵🇹",name:"Portugal"},
+  {code:"QA",dial:"+974",flag:"🇶🇦",name:"Qatar"},
+  {code:"RO",dial:"+40",flag:"🇷🇴",name:"Romania"},
+  {code:"RU",dial:"+7",flag:"🇷🇺",name:"Russia"},
+  {code:"RW",dial:"+250",flag:"🇷🇼",name:"Rwanda"},
+  {code:"SA",dial:"+966",flag:"🇸🇦",name:"Saudi Arabia"},
+  {code:"SN",dial:"+221",flag:"🇸🇳",name:"Senegal"},
+  {code:"RS",dial:"+381",flag:"🇷🇸",name:"Serbia"},
+  {code:"SL",dial:"+232",flag:"🇸🇱",name:"Sierra Leone"},
+  {code:"SK",dial:"+421",flag:"🇸🇰",name:"Slovakia"},
+  {code:"SI",dial:"+386",flag:"🇸🇮",name:"Slovenia"},
+  {code:"SO",dial:"+252",flag:"🇸🇴",name:"Somalia"},
+  {code:"SS",dial:"+211",flag:"🇸🇸",name:"South Sudan"},
+  {code:"ES",dial:"+34",flag:"🇪🇸",name:"Spain"},
+  {code:"LK",dial:"+94",flag:"🇱🇰",name:"Sri Lanka"},
+  {code:"SD",dial:"+249",flag:"🇸🇩",name:"Sudan"},
+  {code:"SR",dial:"+597",flag:"🇸🇷",name:"Suriname"},
+  {code:"SE",dial:"+46",flag:"🇸🇪",name:"Sweden"},
+  {code:"CH",dial:"+41",flag:"🇨🇭",name:"Switzerland"},
+  {code:"SY",dial:"+963",flag:"🇸🇾",name:"Syria"},
+  {code:"TW",dial:"+886",flag:"🇹🇼",name:"Taiwan"},
+  {code:"TJ",dial:"+992",flag:"🇹🇯",name:"Tajikistan"},
+  {code:"TZ",dial:"+255",flag:"🇹🇿",name:"Tanzania"},
+  {code:"TH",dial:"+66",flag:"🇹🇭",name:"Thailand"},
+  {code:"TG",dial:"+228",flag:"🇹🇬",name:"Togo"},
+  {code:"TT",dial:"+1",flag:"🇹🇹",name:"Trinidad & Tobago"},
+  {code:"TN",dial:"+216",flag:"🇹🇳",name:"Tunisia"},
+  {code:"TR",dial:"+90",flag:"🇹🇷",name:"Turkey"},
+  {code:"TM",dial:"+993",flag:"🇹🇲",name:"Turkmenistan"},
+  {code:"UG",dial:"+256",flag:"🇺🇬",name:"Uganda"},
+  {code:"UA",dial:"+380",flag:"🇺🇦",name:"Ukraine"},
+  {code:"UY",dial:"+598",flag:"🇺🇾",name:"Uruguay"},
+  {code:"UZ",dial:"+998",flag:"🇺🇿",name:"Uzbekistan"},
+  {code:"VE",dial:"+58",flag:"🇻🇪",name:"Venezuela"},
+  {code:"VN",dial:"+84",flag:"🇻🇳",name:"Vietnam"},
+  {code:"YE",dial:"+967",flag:"🇾🇪",name:"Yemen"},
+  {code:"ZM",dial:"+260",flag:"🇿🇲",name:"Zambia"},
+  {code:"ZW",dial:"+263",flag:"🇿🇼",name:"Zimbabwe"},
+  {code:"KR",dial:"+82",flag:"🇰🇷",name:"South Korea"},
+  {code:"KP",dial:"+850",flag:"🇰🇵",name:"North Korea"},
+];
+const MAX_SEC = 5, MAX_CTA = 3, MAX_LABEL = 30;
+
+// SVG icons for CTA pills (white, rendered inside 20px black rounded square)
+const ICONS = {
+  email:       `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8l10 7 10-7"/></svg>`,
+  whatsapp:    `<svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.653.425 3.206 1.171 4.558L2 22l5.617-1.144A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1.252 5.5c-.2-.449-.413-.458-.603-.466-.156-.006-.335-.006-.514-.006s-.469.067-.715.335c-.246.268-.94.918-.94 2.238 0 1.32.962 2.596 1.097 2.776.134.179 1.862 2.964 4.58 4.035.64.247 1.14.394 1.529.504.643.182 1.228.156 1.690.095.515-.068 1.586-.649 1.809-1.275.224-.626.224-1.163.157-1.275-.067-.112-.246-.179-.514-.313-.268-.134-1.586-.782-1.832-.871-.246-.089-.425-.134-.604.134-.179.268-.693.871-.849 1.05-.156.179-.313.201-.581.067-.268-.134-1.13-.416-2.153-1.328-.795-.71-1.33-1.586-1.487-1.854-.157-.268-.017-.413.117-.546.12-.12.268-.313.402-.47.134-.156.179-.268.268-.447.09-.179.045-.335-.022-.469-.067-.134-.583-1.432-.803-1.963z"/></svg>`,
+  instagram:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2c-2.716 0-3.056.012-4.123.06-1.064.049-1.791.218-2.427.465a4.902 4.902 0 00-1.772 1.153A4.902 4.902 0 002.525 5.45c-.247.636-.416 1.363-.465 2.427C2.011 8.944 2 9.284 2 12s.012 3.056.06 4.123c.049 1.064.218 1.791.465 2.427a4.902 4.902 0 001.153 1.772 4.902 4.902 0 001.772 1.153c.636.247 1.363.416 2.427.465C8.944 21.989 9.284 22 12 22s3.056-.012 4.123-.06c1.064-.049 1.791-.218 2.427-.465a4.902 4.902 0 001.772-1.153 4.902 4.902 0 001.153-1.772c.247-.636.416-1.363.465-2.427.048-1.067.06-1.407.06-4.123s-.012-3.056-.06-4.123c-.049-1.064-.218-1.791-.465-2.427a4.902 4.902 0 00-1.153-1.772 4.902 4.902 0 00-1.772-1.153c-.636-.247-1.363-.416-2.427-.465C15.056 2.011 14.716 2 12 2zm0 1.802c2.67 0 2.986.01 4.04.058.976.045 1.505.207 1.858.344.466.181.8.398 1.15.748.35.35.566.683.747 1.15.137.352.3.881.344 1.857.048 1.055.058 1.37.058 4.041 0 2.67-.01 2.986-.058 4.04-.045.977-.207 1.505-.344 1.858a3.097 3.097 0 01-.748 1.15 3.098 3.098 0 01-1.15.747c-.352.137-.881.3-1.857.344-1.054.048-1.37.058-4.041.058-2.67 0-2.987-.01-4.04-.058-.977-.045-1.505-.207-1.858-.344a3.098 3.098 0 01-1.15-.747 3.098 3.098 0 01-.748-1.15c-.137-.353-.3-.882-.344-1.857-.048-1.055-.058-1.37-.058-4.041 0-2.67.01-2.986.058-4.04.045-.976.207-1.505.344-1.858.181-.466.398-.8.748-1.15.35-.35.683-.566 1.15-.747.353-.137.882-.3 1.857-.344 1.055-.048 1.37-.058 4.041-.058zm0 3.063a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 8.468a3.333 3.333 0 110-6.666 3.333 3.333 0 010 6.666zm5.338-9.87a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg>`,
+  phone:       `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z" transform="scale(0.9) translate(1.3,1.3)"/></svg>`,
+  calendly:    `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  website:     `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>`,
+  google_form: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>`,
+  twitter:     `<svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+  linkedin:    `<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>`,
+};
+
+const TM = {
+  email:       {icon:"✉",  label:"Email",       ph:"hello@example.com",              hint:null},
+  whatsapp:    {icon:"💬", label:"WhatsApp",     ph:"98765 43210",                    hint:null},
+  phone:       {icon:"📞", label:"Phone",        ph:"98765 43210",                    hint:null},
+  instagram:   {icon:"📸", label:"Instagram",    ph:"https://instagram.com/yourname", hint:"Paste your Instagram profile link"},
+  calendly:    {icon:"📅", label:"Calendly",     ph:"https://calendly.com/you",       hint:null},
+  website:     {icon:"🌐", label:"Website",      ph:"https://yoursite.com",           hint:null},
+  google_form: {icon:"📋", label:"Google Form",  ph:"https://forms.gle/…",            hint:null},
+  twitter:     {icon:"𝕏",  label:"X / Twitter",  ph:"username",                       hint:"Just the username, no @ needed"},
+  linkedin:    {icon:"💼", label:"LinkedIn",     ph:"https://linkedin.com/in/you",    hint:null},
+};
+const TYPES = Object.keys(TM);
+
+let sections = [];
+let autoOpenId = null;
+let editorOpen = false;
+let activeTab = 'edit';
+let modalOpenAcc = null;
+let _uid = 1000;
+const uid = () => ++_uid;
+let collapsedSections = new Set(); // section ids that are collapsed in editor
+
+// undo state
+let undoStack = null;
+let toastTimer = null;
+let confirmCallback = null;
+
+// emoji picker state
+let emojiPickerForId = null;
+
+// ═══════════════════════════════════
+// UTILS
+// ═══════════════════════════════════
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+function validate(type, val){
+  const v = String(val||"").trim();
+  if(!v) return "Required";
+  if(type==="email" && !/^\S+@\S+\.\S+$/.test(v)) return "Invalid email address";
+  if(["website","calendly","google_form","linkedin","instagram"].includes(type) && !/^https?:\/\//.test(v)) return "Must start with https://";
+  if(type==="twitter" && !/^[a-zA-Z0-9._]+$/.test(v)) return "Letters, numbers, dots & underscores only";
+  if(["whatsapp","phone"].includes(type) && !/^[\d\s\-()]+$/.test(v)) return "Enter digits only (country code selected above)";
+  return null;
+}
+
+function ctaHref(type, val, country){
+  const dial = country ? (COUNTRIES.find(c=>c.code===country)?.dial||"") : "";
+  if(type==="email")     return "mailto:"+val;
+  if(type==="whatsapp")  return "https://wa.me/"+(dial+val).replace(/\D/g,"");
+  if(type==="phone")     return "tel:"+(dial+val).replace(/\s/g,"");
+  if(type==="instagram") return val; // full URL now
+  if(type==="twitter")   return "https://x.com/"+val;
+  return val;
+}
+
+// ═══════════════════════════════════
+// EDITOR TOGGLE
+// ═══════════════════════════════════
+function toggleEditor(){
+  editorOpen = !editorOpen;
+  const panel = document.getElementById("editor-panel");
+  panel.classList.toggle("closed", !editorOpen);
+  document.getElementById("git-nav").style.background = editorOpen ? "#F5C842" : "";
+  if(editorOpen) renderAll();
+}
+
+// ═══════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════
+function switchTab(tab){
+  activeTab = tab;
+  ["edit","preview"].forEach(t=>{
+    document.getElementById("tab-"+t).style.display = t===tab ? "" : "none";
+    document.getElementById("ptab-"+t).classList.toggle("on", t===tab);
+  });
+  if(tab==="preview") renderInlinePreview("preview-inline", false);
+}
+
+// ═══════════════════════════════════
+// RENDER EDITOR
+// ═══════════════════════════════════
+function renderAll(){
+  renderEditor();
+  if(activeTab==="preview") renderInlinePreview("preview-inline",false);
+  if(activeTab==="mobile")  renderInlinePreview("preview-mobile",true);
+  renderModal();
+  updateSaveState();
+}
+
+function renderEditor(){
+  const count = sections.length;
+  const lbl = document.getElementById("sec-count-label");
+  lbl.textContent = count+" of "+MAX_SEC+" sections";
+  lbl.className = "ed-head-sub" + (count>=MAX_SEC?" warn":"");
+
+  const addBtn = document.getElementById("add-sec-btn");
+  addBtn.disabled = count>=MAX_SEC;
+
+  // empty state
+  if(count===0){
+    document.getElementById("ed-content").innerHTML = renderEmptyState();
+    return;
+  }
+
+  document.getElementById("ed-content").innerHTML = sections.map((sec,idx)=>{
+    const collapsed = collapsedSections.has(sec.id);
+    return `
+    <div class="sec-card${collapsed?' collapsed':''}" id="sc-${sec.id}">
+      <div class="sec-card-head" onclick="toggleSecCollapse(${sec.id})" style="cursor:pointer;">
+        <input class="sec-title-inp" maxlength="40" placeholder="Section title…" value="${esc(sec.title)}"
+          onclick="event.stopPropagation()" oninput="setTitle(${sec.id},this.value)"/>
+        <span class="sec-badge${sec.ctas.length>=MAX_CTA?' warn':''}">${sec.ctas.length}/${MAX_CTA}</span>
+        ${autoOpenId===sec.id ? `<span class="sec-badge auto-open" title="Opens first for visitors">★ Auto</span>` : ""}
+        <button class="ic-btn" onclick="event.stopPropagation();moveSec(${idx},-1)" ${idx===0?"disabled":""} title="Move up">↑</button>
+        <button class="ic-btn" onclick="event.stopPropagation();moveSec(${idx},1)"  ${idx===sections.length-1?"disabled":""} title="Move down">↓</button>
+        <span class="sec-chev">${collapsed?"›":"⌄"}</span>
+      </div>
+      <div class="sec-card-body"${collapsed?' style="display:none;"':''}>
+        <div class="auto-open-row">
+          <span class="auto-open-label">★ Opens first for visitors
+            <span class="limit-tooltip" style="color:#aaa;font-size:11px;">ⓘ<span class="tip-text">The section that expands automatically when a visitor opens the modal. Choose your most important one.</span></span>
+          </span>
+          <label class="toggle-switch">
+            <input type="checkbox" ${autoOpenId===sec.id?"checked":""} onchange="setAutoOpen(${sec.id},this.checked)"/>
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+
+        ${sec.ctas.map((cta,ci)=>{
+          const showErr = (cta.touched || cta.value) && validate(cta.type,cta.value);
+          const llen = (cta.label||"").length;
+          const meta = TM[cta.type];
+          const isPhone = cta.type==="whatsapp"||cta.type==="phone";
+          const country = COUNTRIES.find(c=>c.code===(cta.country||"IN"))||COUNTRIES[0];
+          return `<div class="cta-row">
+            <div class="cta-row-top">
+              <div class="type-drop" id="td-${sec.id}-${cta.id}">
+                <div class="type-drop-btn-inner" onclick="toggleTypeDrop('${sec.id}-${cta.id}')">
+                  <span class="type-drop-icon">${ICONS[cta.type]||""}</span>
+                  <span style="font-size:12px;font-weight:500;">${esc(meta?.label||cta.type)}</span>
+                  <span class="drop-arrow" style="margin-left:auto;font-size:9px;color:#aaa;">▾</span>
+                </div>
+                <div class="type-drop-menu" id="tdm-${sec.id}-${cta.id}">
+                  ${TYPES.map(t=>`
+                    <div class="type-drop-opt${cta.type===t?' selected':''}" onclick="chooseType('${sec.id}','${cta.id}','${t}')">
+                      <span class="type-drop-icon">${ICONS[t]||""}</span>
+                      <span>${esc(TM[t].label)}</span>
+                    </div>`).join("")}
+                </div>
+              </div>
+              <button class="ic-btn red" onclick="removeCta(${sec.id},${cta.id})" title="Delete this contact method" style="margin-left:auto;">🗑</button>
+            </div>
+            ${isPhone?`<div class="country-row">
+              <div class="country-drop" id="cd-${sec.id}-${cta.id}">
+                <div class="country-btn" onclick="toggleCountryDrop('${sec.id}-${cta.id}')">
+                  <span>${country.flag}</span>
+                  <span style="font-size:12px;">${country.dial}</span>
+                  <span style="font-size:9px;color:#aaa;margin-left:2px;">▾</span>
+                </div>
+                <div class="country-menu" id="cdm-${sec.id}-${cta.id}">
+                  <div style="padding:6px 8px 4px;position:sticky;top:0;background:#fff;z-index:1;">
+                    <input class="country-search" placeholder="Search country…" oninput="filterCountries('${sec.id}-${cta.id}',this.value)" onclick="event.stopPropagation()"/>
+                  </div>
+                  <div id="clist-${sec.id}-${cta.id}">
+                  ${COUNTRIES.map(c=>`<div class="country-opt${(cta.country||"IN")===c.code?' selected':''}" data-name="${c.name.toLowerCase()} ${c.dial}" onclick="chooseCountry('${sec.id}','${cta.id}','${c.code}')">
+                    <span>${c.flag}</span><span style="font-size:11px;font-weight:600;min-width:36px;">${c.dial}</span><span style="font-size:11px;color:#666;">${c.name}</span>
+                  </div>`).join("")}
+                  </div>
+                </div>
+              </div>
+              <input class="val-inp${showErr?' err-inp':''}" placeholder="Phone number" style="flex:1;"
+                value="${esc(cta.value)}" oninput="setCtaVal(${sec.id},${cta.id},this.value)"/>
+            </div>`:`<div style="margin-top:6px;">
+              <input class="val-inp${showErr?' err-inp':''}" style="width:100%;" placeholder="${esc(meta?.ph||"")}"
+                value="${esc(cta.value)}" oninput="setCtaVal(${sec.id},${cta.id},this.value)"/>
+            </div>`}
+            ${showErr?`<div class="cta-err">⚠ ${esc(showErr)}</div>`:""}
+            <div class="label-wrap" style="margin-top:6px;">
+              <input class="lbl-inp" maxlength="${MAX_LABEL}" placeholder='Label (e.g. "${esc(meta?.label||"")}")'
+                value="${esc(cta.label)}" oninput="setCtaLabel(${sec.id},${cta.id},this.value)"/>
+              <span class="lbl-count${llen>MAX_LABEL-5?' warn':''}">${llen}/${MAX_LABEL}</span>
+            </div>
+            <div class="cta-move-row">
+              <button class="ic-btn" style="font-size:9px;" onclick="moveCta(${sec.id},${ci},-1)" ${ci===0?"disabled":""} title="Move up">↑</button>
+              <button class="ic-btn" style="font-size:9px;" onclick="moveCta(${sec.id},${ci},1)"  ${ci===sec.ctas.length-1?"disabled":""} title="Move down">↓</button>
+            </div>
+          </div>`;
+        }).join("")}
+
+        ${sec.ctas.length<MAX_CTA
+          ? `<button class="add-cta-btn" onclick="addCta(${sec.id})">＋ Add contact method</button>`
+          : `<p style="font-size:11px;color:#aaa;text-align:center;padding:4px 0;">Max ${MAX_CTA} methods per section</p>`}
+
+        <div class="sec-controls">
+          <button class="sec-ctrl-btn save" id="sec-save-${sec.id}" onclick="saveSection(${sec.id})">✓ Save</button>
+          <button class="sec-ctrl-btn" onclick="dupSection(${sec.id})" ${sections.length>=MAX_SEC?"disabled":""} title="Duplicate section">⧉ Duplicate</button>
+          <button class="sec-ctrl-btn danger" onclick="confirmDelete(${sec.id})">🗑 Delete</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderEmptyState(){
+  return `<div class="empty-state">
+    <div class="empty-icon">👋</div>
+    <div class="empty-title">Set up your Get in Touch</div>
+    <div class="empty-desc">Organise how people can reach you into sections.</div>
+  </div>`;
+}
+
+// ═══════════════════════════════════
+// INLINE PREVIEW
+// ═══════════════════════════════════
+let inlineOpenAcc = null;
+function renderInlinePreview(rootId, isMobile){
+  const root = document.getElementById(rootId);
+  if(!root) return;
+  if(sections.length===0){
+    root.innerHTML='<div class="im-empty">No sections yet</div>';
+    return;
+  }
+  root.innerHTML=`<div class="inline-modal">
+    <div class="im-drag"></div>
+    <div class="im-title">Get in Touch</div>
+    <div class="im-sub">Choose how you'd like to connect</div>
+    ${sections.map(sec=>{
+      const isOpen = inlineOpenAcc===null ? autoOpenId===sec.id : inlineOpenAcc===sec.id;
+      const validCtas = sec.ctas.filter(c=>!validate(c.type,c.value));
+      return `<div class="im-item${isOpen?" open":""}" onclick="toggleInlineAcc('${rootId}',${sec.id})">
+        <div class="im-head">
+          <span class="im-name">${esc(sec.title)||"Untitled"}</span>
+          <span class="im-chev">${isOpen?"−":"+"}</span>
+        </div>
+        ${isOpen?`<div class="im-body">
+          ${validCtas.length?validCtas.map(c=>`
+            <div class="im-cta">
+              <span class="im-cta-icon">${ICONS[c.type]||TM[c.type]?.icon||"•"}</span>
+              <span>${esc(c.label||TM[c.type]?.label)}</span>
+            </div>`).join(""):'<div style="font-size:11px;color:#ccc;">No contacts set up yet</div>'}
+        </div>`:""}
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function toggleInlineAcc(rootId, id){
+  inlineOpenAcc = (inlineOpenAcc===id) ? null : id;
+  if(activeTab==="preview") renderInlinePreview("preview-inline",false);
+  if(activeTab==="mobile")  renderInlinePreview("preview-mobile",true);
+}
+
+// ═══════════════════════════════════
+// VISITOR MODAL
+// ═══════════════════════════════════
+function openModal(){
+  modalOpenAcc = null;
+  renderModal();
+  document.getElementById("modal-overlay").classList.add("show");
+}
+function closeModal(){ document.getElementById("modal-overlay").classList.remove("show"); }
+function handleOverlayClick(e){ if(e.target===document.getElementById("modal-overlay")) closeModal(); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeModal(); closeConfirm(); } });
+
+function toggleModalAcc(id){
+  modalOpenAcc = modalOpenAcc===id ? null : id;
+  renderModal();
+}
+
+function renderModal(){
+  const body = document.getElementById("modal-body");
+  if(!body) return;
+  if(sections.length===0){
+    body.innerHTML='<div style="text-align:center;padding:32px;color:#bbb;font-size:13px;">No contact sections set up yet.</div>';
+    return;
+  }
+  body.innerHTML = sections.map(sec=>{
+    const isOpen = modalOpenAcc===sec.id;
+    const validCtas = sec.ctas.filter(c=>!validate(c.type,c.value));
+    return `<div class="m-item${isOpen?" open":""}">
+      <div class="m-head" onclick="toggleModalAcc(${sec.id})">
+        <div class="m-head-left">
+          <span class="m-name">${esc(sec.title)||"Untitled"}</span>
+        </div>
+        <button class="m-toggle">${isOpen?"−":"+"}</button>
+      </div>
+      <div class="m-body-wrap">
+        <div class="m-body">
+          ${validCtas.length
+            ? validCtas.map(c=>`<a class="m-cta" href="${esc(ctaHref(c.type,c.value,c.country))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                <span class="m-cta-icon">${ICONS[c.type]||TM[c.type]?.icon||"•"}</span>
+                ${esc(c.label||TM[c.type]?.label)}
+              </a>`).join("")
+            : '<p style="font-size:12px;color:#bbb;">No contacts configured yet</p>'}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ═══════════════════════════════════
+// MUTATIONS
+// ═══════════════════════════════════
+function setTitle(id,v){
+  sections=sections.map(s=>s.id===id?{...s,title:v}:s);
+  renderModal(); renderInlineLive();
+}
+function setAutoOpen(id, on){
+  autoOpenId = on ? id : (autoOpenId===id?null:autoOpenId);
+  // ensure only one is on — uncheck others
+  renderAll();
+}
+function moveSec(idx,d){
+  const to=idx+d; if(to<0||to>=sections.length) return;
+  [sections[idx],sections[to]]=[sections[to],sections[idx]];
+  renderAll();
+}
+function addSection(){
+  if(sections.length>=MAX_SEC) return;
+  const s={id:uid(),title:"",ctas:[]};
+  sections.push(s);
+  collapsedSections.delete(s.id); // start expanded
+  if(sections.length===1) autoOpenId=s.id;
+  renderAll();
+  // scroll to new
+  setTimeout(()=>{ const el=document.getElementById("sc-"+s.id); if(el) el.scrollIntoView({behavior:"smooth",block:"nearest"}); },50);
+}
+function dupSection(id){
+  if(sections.length>=MAX_SEC){ showToast("Max 5 sections reached",false); return; }
+  const orig = sections.find(s=>s.id===id);
+  if(!orig) return;
+  const newSec = clone(orig);
+  newSec.id = uid();
+  newSec.ctas = newSec.ctas.map(c=>({...c,id:uid()}));
+  newSec.title = newSec.title ? newSec.title+" (copy)" : "Copy";
+  const idx = sections.findIndex(s=>s.id===id);
+  sections.splice(idx+1,0,newSec);
+  renderAll();
+  showToast("Section duplicated ✓",false);
+}
+function addCta(sid){
+  sections=sections.map(s=>{
+    if(s.id!==sid||s.ctas.length>=MAX_CTA) return s;
+    return {...s,ctas:[...s.ctas,{id:uid(),type:"email",value:"",label:"",touched:false}]};
+  });
+  renderAll();
+}
+function removeCta(sid,cid){
+  sections=sections.map(s=>s.id!==sid?s:{...s,ctas:s.ctas.filter(c=>c.id!==cid)});
+  renderAll();
+}
+function setCtaType(sid,cid,v){
+  sections=sections.map(s=>s.id!==sid?s:{...s,ctas:s.ctas.map(c=>c.id!==cid?c:{...c,type:v,value:""})});
+  renderAll();
+}
+function setCtaVal(sid,cid,v){
+  sections=sections.map(s=>s.id!==sid?s:{...s,ctas:s.ctas.map(c=>c.id!==cid?c:{...c,value:v,touched:true})});
+  renderModal(); renderInlineLive(); updateSaveState();
+}
+function setCtaLabel(sid,cid,v){
+  sections=sections.map(s=>s.id!==sid?s:{...s,ctas:s.ctas.map(c=>c.id!==cid?c:{...c,label:v})});
+  renderModal(); renderInlineLive();
+  // re-render just the char count
+  renderEditor();
+}
+function moveCta(sid,ci,d){
+  sections=sections.map(s=>{
+    if(s.id!==sid) return s;
+    const ctas=[...s.ctas]; const to=ci+d;
+    if(to<0||to>=ctas.length) return s;
+    [ctas[ci],ctas[to]]=[ctas[to],ctas[ci]];
+    return {...s,ctas};
+  });
+  renderAll();
+}
+function renderInlineLive(){
+  if(activeTab==="preview") renderInlinePreview("preview-inline",false);
+}
+
+// ═══════════════════════════════════
+// DELETE CONFIRM
+// ═══════════════════════════════════
+function confirmDelete(id){
+  const sec = sections.find(s=>s.id===id);
+  document.getElementById("confirm-title").textContent = `Delete "${sec?.title||"this section"}"?`;
+  document.getElementById("confirm-desc").textContent = `This removes the section and its ${sec?.ctas?.length||0} contact method(s). You can undo right after.`;
+  document.getElementById("confirm-ok-btn").onclick = ()=>{ closeConfirm(); doDeleteSection(id); };
+  document.getElementById("confirm-overlay").classList.add("show");
+}
+function closeConfirm(){ document.getElementById("confirm-overlay").classList.remove("show"); }
+function doDeleteSection(id){
+  undoStack = { sections:clone(sections), autoOpenId };
+  sections = sections.filter(s=>s.id!==id);
+  if(autoOpenId===id) autoOpenId = sections[0]?.id||null;
+  renderAll();
+  showToast("Section deleted",true);
+}
+
+// ═══════════════════════════════════
+// UNDO TOAST
+// ═══════════════════════════════════
+function showToast(msg, showUndo){
+  document.getElementById("toast-msg").textContent = msg;
+  document.getElementById("toast-undo-btn").style.display = showUndo?"":"none";
+  document.getElementById("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4000);
+}
+function hideToast(){ document.getElementById("toast").classList.remove("show"); }
+function doUndo(){
+  if(!undoStack) return;
+  sections = undoStack.sections;
+  autoOpenId = undoStack.autoOpenId;
+  undoStack = null;
+  hideToast();
+  renderAll();
+  showToast("Restored ✓",false);
+}
+
+// ═══════════════════════════════════
+// SAVE VALIDATION
+// ═══════════════════════════════════
+function updateSaveState(){
+  const errors=[];
+  sections.forEach(sec=>{
+    if(!sec.title.trim()) errors.push(`Section "${sec.emoji}" needs a title`);
+    sec.ctas.forEach(c=>{
+      // only flag rows the user has interacted with, or ones that had a pre-filled value (from templates)
+      if(!c.touched && !c.value) return;
+      const e=validate(c.type,c.value);
+      if(e) errors.push(`"${sec.title||"Untitled"}" → ${TM[c.type].label}: ${e}`);
+    });
+  });
+  const summary = document.getElementById("err-summary");
+  const saveBtn = document.getElementById("save-btn");
+  if(errors.length){
+    summary.innerHTML = "⚠ Fix before saving:<br>• "+errors.join("<br>• ");
+    summary.classList.add("show");
+    saveBtn.disabled=true;
+  } else {
+    summary.classList.remove("show");
+    saveBtn.disabled=false;
+  }
+}
+function handleSave(){
+  const b=document.getElementById("save-btn");
+  b.textContent="✓ Saved!"; b.classList.add("ok");
+  setTimeout(()=>{ b.textContent="Save Changes"; b.classList.remove("ok"); b.disabled=false; },2200);
+}
+function toggleSecCollapse(id){
+  if(collapsedSections.has(id)) collapsedSections.delete(id);
+  else collapsedSections.add(id);
+  renderEditor();
+}
+
+function saveSection(id){
+  const sec=sections.find(s=>s.id===id);
+  if(!sec) return;
+  const errs=[];
+  if(!sec.title.trim()) errs.push("Section needs a title");
+  sec.ctas.forEach(c=>{
+    if(!c.touched && !c.value) return;
+    const e=validate(c.type,c.value);
+    if(e) errs.push(e);
+  });
+  if(errs.length){ showToast("Fix errors before saving",false); return; }
+  // collapse the section
+  collapsedSections.add(id);
+  renderEditor();
+  showToast(`"${sec.title||"Section"}" saved ✓`, false);
+}
+
+// ═══════════════════════════════════
+// TEMPLATES
+// ═══════════════════════════════════
+function loadTemplate(type){
+  const templates = {
+    creator:[
+      {id:uid(),emoji:"🤝",title:"Collaborations",ctas:[
+        {id:uid(),type:"email",value:"mansi@example.com",label:"Email me"},
+        {id:uid(),type:"instagram",value:"mansioza",label:"DM on Instagram"},
+      ]},
+      {id:uid(),emoji:"📋",title:"Work With Me",ctas:[
+        {id:uid(),type:"google_form",value:"https://forms.gle/example",label:"Fill my collab form"},
+      ]},
+    ],
+    business:[
+      {id:uid(),emoji:"✉",title:"Get in Touch",ctas:[
+        {id:uid(),type:"email",value:"mansi@example.com",label:"Email me"},
+        {id:uid(),type:"whatsapp",value:"+919876543210",label:"WhatsApp me"},
+      ]},
+      {id:uid(),emoji:"📅",title:"Book a Call",ctas:[
+        {id:uid(),type:"calendly",value:"https://calendly.com/mansioza/30min",label:"Schedule 30 min"},
+      ]},
+    ],
+    artist:[
+      {id:uid(),emoji:"🎵",title:"Bookings & Features",ctas:[
+        {id:uid(),type:"instagram",value:"mansioza",label:"DM on Instagram"},
+        {id:uid(),type:"email",value:"mansi@example.com",label:"Email for bookings"},
+      ]},
+      {id:uid(),emoji:"🌐",title:"My Work",ctas:[
+        {id:uid(),type:"website",value:"https://mansioza.com",label:"Visit my website"},
+      ]},
+    ],
+  };
+  sections = (templates[type]||[]).map(sec=>({
+    ...sec,
+    ctas: sec.ctas.map(c=>({...c, touched:true}))
+  }));
+  autoOpenId = sections[0]?.id||null;
+  renderAll();
+}
+
+// ═══════════════════════════════════
+// COUNTRY PICKER
+// ═══════════════════════════════════
+function filterCountries(id, query){
+  const list = document.getElementById("clist-"+id);
+  if(!list) return;
+  const q = query.toLowerCase().trim();
+  list.querySelectorAll(".country-opt").forEach(el=>{
+    const match = el.dataset.name.includes(q);
+    el.style.display = match ? "" : "none";
+  });
+}
+function toggleCountryDrop(id){
+  const menu = document.getElementById("cdm-"+id);
+  if(!menu) return;
+  const isOpen = menu.classList.contains("open");
+  document.querySelectorAll(".country-menu.open").forEach(m=>m.classList.remove("open"));
+  if(!isOpen){
+    menu.classList.add("open");
+    setTimeout(()=>document.addEventListener("click", closeCountryOutside, {once:true}), 10);
+  }
+}
+function closeCountryOutside(e){
+  document.querySelectorAll(".country-menu.open").forEach(m=>{
+    if(!m.parentElement.contains(e.target)) m.classList.remove("open");
+  });
+}
+function chooseCountry(sid, cid, code){
+  document.querySelectorAll(".country-menu.open").forEach(m=>m.classList.remove("open"));
+  sections=sections.map(s=>s.id!==parseInt(sid)?s:{...s,ctas:s.ctas.map(c=>c.id!==parseInt(cid)?c:{...c,country:code})});
+  renderAll();
+}
+
+// ═══════════════════════════════════
+// CUSTOM TYPE DROPDOWN
+// ═══════════════════════════════════
+let openDropId = null;
+
+function toggleTypeDrop(id){
+  const menu = document.getElementById("tdm-"+id);
+  if(!menu) return;
+  const isOpen = menu.classList.contains("open");
+  // close all
+  document.querySelectorAll(".type-drop-menu.open").forEach(m=>m.classList.remove("open"));
+  openDropId = null;
+  if(!isOpen){
+    menu.classList.add("open");
+    openDropId = id;
+    setTimeout(()=>document.addEventListener("click", closeDropsOutside, {once:true}), 10);
+  }
+}
+
+function closeDropsOutside(e){
+  const open = document.querySelectorAll(".type-drop-menu.open");
+  open.forEach(m=>{
+    if(!m.parentElement.contains(e.target)) m.classList.remove("open");
+  });
+  openDropId = null;
+}
+
+function chooseType(sid, cid, type){
+  // close menu
+  document.querySelectorAll(".type-drop-menu.open").forEach(m=>m.classList.remove("open"));
+  setCtaType(parseInt(sid), parseInt(cid), type);
+}
+
+// init
+renderAll();
+</script>
+</body>
+</html>
